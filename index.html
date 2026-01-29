@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>happinest bday aaradhyuu ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif}
+body{height:100vh;overflow:hidden;display:flex;justify-content:center;align-items:center;color:white;}
+video{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-2;}
+.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.15);z-index:-1;}
+.app{width:100%;max-width:420px;height:96vh;background:rgba(15,15,25,.55);backdrop-filter:blur(30px);border-radius:35px;box-shadow:0 0 80px rgba(255,90,150,.7),inset 0 0 30px rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+section{width:100%;height:100%;padding:35px;display:none;flex-direction:column;justify-content:center;align-items:center;animation:fade .8s ease;}
+section.active{display:flex}
+h2{font-size:32px;font-weight:700;background:linear-gradient(45deg,#ff5fa2,#ffd700,#fff);-webkit-background-clip:text;color:transparent;text-shadow:0 0 25px rgba(255,95,162,.8);margin-bottom:15px;}
+p,h3{font-size:18px;line-height:1.7;max-width:320px;color:#eee;}
+button{margin-top:28px;padding:15px 36px;border:none;border-radius:18px;background:linear-gradient(45deg,#ff5fa2,#ff006e);color:white;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 0 25px rgba(255,95,162,.8);}
+button:hover{transform:scale(1.07);}
+.back{background:rgba(255,255,255,.15);box-shadow:none;}
+img{width:92%;height:72vh;object-fit:cover;border-radius:30px;box-shadow:0 0 40px rgba(255,255,255,.4),0 0 90px rgba(255,95,162,.6);}
+@keyframes fade{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+</style>
+</head>
+<body>
+
+<video id="bgVideo" autoplay loop playsinline muted>
+ <source src="bg.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<div class="app">
+
+<section id="s1" class="active">
+<h2>Hey panditain ❤️</h2>
+<button onclick="next('s2')">Next ➤</button>
+</section>
+
+<section id="s2">
+<h2>Happiest Birthday Chhota Pandit 🫶✨</h2>
+<button onclick="next('s3')">Next ➤</button>
+<button class="back" onclick="next('s1')">Back 🔙</button>
+</section>
+
+<section id="s3">
+<h2>
+
+
+*dear chhota pandit*</h2>
+<h3>Wishing you a happy birthday as awesome as you are💗 God bless you with lots of love, care, happiness and success also... May you be the most happy in this year😚😊 Nothing makes me happier than seeing you happy 💖 You're growing so fast, but you'll always be precious for me, same as a diamond for a goldsmith😚
+Thank you for coming into my life, babu 😘
+and staying with me at my best and worst...💗
+You are not just special, you are irreplaceable for me✨
+May your life always be filled with smiles, peace, and beautiful moments🌸 Again a very very Happy Birthday 🎁🎂</h3>
+
+<h3>~JAGRITI🎀
+</h3>
+<button onclick="goPhotos()">Pics 📸</button>
+<button class="back" onclick="next('s2')">Back 🔙</button>
+</section>
+
+<section id="s4">
+<img id="photo" src="aradhya1.jpg">
+<button class="back" onclick="next('s3')">Back 🔙</button>
+<audio id="music" src="music.mp3" autoplay loop></audio>
+</section>
+
+</div>
+
+<script>
+let photos=["aradhya1.jpg","aradhya2.jpg"];
+let i=0,slide;
+let music=document.getElementById("music");
+let photo=document.getElementById("photo");
+
+function next(id){
+ document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ music.pause();
+ music.currentTime=0;
+}
+
+function goPhotos(){
+ document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+ document.getElementById("s4").classList.add("active");
+
+ music.play();
+
+ i=0;
+ photo.src=photos[i];
+ slide=setInterval(()=>{
+  i++;
+  if(i>=photos.length) i=0;
+  photo.src=photos[i];
+ },3000);
+}
+</script>
+
+</body>
+</html>
